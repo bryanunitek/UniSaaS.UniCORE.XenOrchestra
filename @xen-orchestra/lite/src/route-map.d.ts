@@ -702,6 +702,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/story/web-core/ui/accordion/ui-accordion': RouteRecordInfo<
+      '/story/web-core/ui/accordion/ui-accordion',
+      '/story/web-core/ui/accordion/ui-accordion',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/story/web-core/ui/account-menu-button/ui-account-menu-button': RouteRecordInfo<
       '/story/web-core/ui/account-menu-button/ui-account-menu-button',
       '/story/web-core/ui/account-menu-button/ui-account-menu-button',
@@ -824,6 +831,13 @@ declare module 'vue-router/auto-routes' {
     '/story/web-core/ui/collapsible-list/ui-collapsible-list': RouteRecordInfo<
       '/story/web-core/ui/collapsible-list/ui-collapsible-list',
       '/story/web-core/ui/collapsible-list/ui-collapsible-list',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/story/web-core/ui/column-header/ui-column-header': RouteRecordInfo<
+      '/story/web-core/ui/column-header/ui-column-header',
+      '/story/web-core/ui/column-header/ui-column-header',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -1227,11 +1241,25 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/vif/[uuid]/edit': RouteRecordInfo<
-      '/vif/[uuid]/edit',
-      '/vif/:uuid/edit',
+    '/vif/[uuid]': RouteRecordInfo<
+      '/vif/[uuid]',
+      '/vif/:uuid',
       { uuid: ParamValue<true> },
       { uuid: ParamValue<false> },
+      | '/vif/[uuid]/general'
+    >,
+    '/vif/[uuid]/general': RouteRecordInfo<
+      '/vif/[uuid]/general',
+      '/vif/:uuid/general',
+      { uuid: ParamValue<true> },
+      { uuid: ParamValue<false> },
+      | never
+    >,
+    '/vif/edit': RouteRecordInfo<
+      '/vif/edit',
+      '/vif/edit',
+      Record<never, never>,
+      Record<never, never>,
       | never
     >,
     '/vif/new': RouteRecordInfo<
@@ -1918,6 +1946,12 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
+    'src/stories/web-core/ui/accordion/ui-accordion.story.vue': {
+      routes:
+        | '/story/web-core/ui/accordion/ui-accordion'
+      views:
+        | never
+    }
     'src/stories/web-core/ui/account-menu-button/ui-account-menu-button.story.vue': {
       routes:
         | '/story/web-core/ui/account-menu-button/ui-account-menu-button'
@@ -2023,6 +2057,12 @@ declare module 'vue-router/auto-routes' {
     'src/stories/web-core/ui/collapsible-list/ui-collapsible-list.story.vue': {
       routes:
         | '/story/web-core/ui/collapsible-list/ui-collapsible-list'
+      views:
+        | never
+    }
+    'src/stories/web-core/ui/column-header/ui-column-header.story.vue': {
+      routes:
+        | '/story/web-core/ui/column-header/ui-column-header'
       views:
         | never
     }
@@ -2368,9 +2408,22 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
-    'src/pages/vif/[uuid]/edit.vue': {
+    'src/pages/vif/[uuid].vue': {
       routes:
-        | '/vif/[uuid]/edit'
+        | '/vif/[uuid]'
+        | '/vif/[uuid]/general'
+      views:
+        | 'default'
+    }
+    'src/pages/vif/[uuid]/general.vue': {
+      routes:
+        | '/vif/[uuid]/general'
+      views:
+        | never
+    }
+    'src/pages/vif/edit.vue': {
+      routes:
+        | '/vif/edit'
       views:
         | never
     }

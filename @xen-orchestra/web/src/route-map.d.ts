@@ -88,9 +88,43 @@ declare module 'vue-router/auto-routes' {
       '/admin/backup-and-replication',
       Record<never, never>,
       Record<never, never>,
+      | '/admin/backup-and-replication/archives'
+      | '/admin/backup-and-replication/archives/pool-metadata'
+      | '/admin/backup-and-replication/archives/vms'
+      | '/admin/backup-and-replication/archives/xo-config'
       | '/admin/backup-and-replication/backup-repositories'
       | '/admin/backup-and-replication/jobs'
       | '/admin/backup-and-replication/logs'
+    >,
+    '/admin/backup-and-replication/archives': RouteRecordInfo<
+      '/admin/backup-and-replication/archives',
+      '/admin/backup-and-replication/archives',
+      Record<never, never>,
+      Record<never, never>,
+      | '/admin/backup-and-replication/archives/pool-metadata'
+      | '/admin/backup-and-replication/archives/vms'
+      | '/admin/backup-and-replication/archives/xo-config'
+    >,
+    '/admin/backup-and-replication/archives/pool-metadata': RouteRecordInfo<
+      '/admin/backup-and-replication/archives/pool-metadata',
+      '/admin/backup-and-replication/archives/pool-metadata',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/admin/backup-and-replication/archives/vms': RouteRecordInfo<
+      '/admin/backup-and-replication/archives/vms',
+      '/admin/backup-and-replication/archives/vms',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/admin/backup-and-replication/archives/xo-config': RouteRecordInfo<
+      '/admin/backup-and-replication/archives/xo-config',
+      '/admin/backup-and-replication/archives/xo-config',
+      Record<never, never>,
+      Record<never, never>,
+      | never
     >,
     '/admin/backup-and-replication/backup-repositories': RouteRecordInfo<
       '/admin/backup-and-replication/backup-repositories',
@@ -111,6 +145,28 @@ declare module 'vue-router/auto-routes' {
       '/admin/backup-and-replication/logs',
       Record<never, never>,
       Record<never, never>,
+      | never
+    >,
+    '/admin/backup-archive/[id]': RouteRecordInfo<
+      '/admin/backup-archive/[id]',
+      '/admin/backup-archive/:id',
+      { id: ParamValue<true> },
+      { id: ParamValue<false> },
+      | '/admin/backup-archive/[id]/general'
+      | '/admin/backup-archive/[id]/vdis'
+    >,
+    '/admin/backup-archive/[id]/general': RouteRecordInfo<
+      '/admin/backup-archive/[id]/general',
+      '/admin/backup-archive/:id/general',
+      { id: ParamValue<true> },
+      { id: ParamValue<false> },
+      | never
+    >,
+    '/admin/backup-archive/[id]/vdis': RouteRecordInfo<
+      '/admin/backup-archive/[id]/vdis',
+      '/admin/backup-archive/:id/vdis',
+      { id: ParamValue<true> },
+      { id: ParamValue<false> },
       | never
     >,
     '/admin/backup-log/[id]': RouteRecordInfo<
@@ -167,6 +223,13 @@ declare module 'vue-router/auto-routes' {
     '/admin/plugins': RouteRecordInfo<
       '/admin/plugins',
       '/admin/plugins',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/admin/settings/xoa': RouteRecordInfo<
+      '/admin/settings/xoa',
+      '/admin/settings/xoa',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -395,6 +458,7 @@ declare module 'vue-router/auto-routes' {
       { id: ParamValue<false> },
       | '/sr/[id]/general'
       | '/sr/[id]/hosts'
+      | '/sr/[id]/vdis'
     >,
     '/sr/[id]/general': RouteRecordInfo<
       '/sr/[id]/general',
@@ -406,6 +470,13 @@ declare module 'vue-router/auto-routes' {
     '/sr/[id]/hosts': RouteRecordInfo<
       '/sr/[id]/hosts',
       '/sr/:id/hosts',
+      { id: ParamValue<true> },
+      { id: ParamValue<false> },
+      | never
+    >,
+    '/sr/[id]/vdis': RouteRecordInfo<
+      '/sr/[id]/vdis',
+      '/sr/:id/vdis',
       { id: ParamValue<true> },
       { id: ParamValue<false> },
       | never
@@ -586,11 +657,42 @@ declare module 'vue-router/auto-routes' {
     'src/pages/admin/backup-and-replication.vue': {
       routes:
         | '/admin/backup-and-replication'
+        | '/admin/backup-and-replication/archives'
+        | '/admin/backup-and-replication/archives/pool-metadata'
+        | '/admin/backup-and-replication/archives/vms'
+        | '/admin/backup-and-replication/archives/xo-config'
         | '/admin/backup-and-replication/backup-repositories'
         | '/admin/backup-and-replication/jobs'
         | '/admin/backup-and-replication/logs'
       views:
         | 'default'
+    }
+    'src/pages/admin/backup-and-replication/archives.vue': {
+      routes:
+        | '/admin/backup-and-replication/archives'
+        | '/admin/backup-and-replication/archives/pool-metadata'
+        | '/admin/backup-and-replication/archives/vms'
+        | '/admin/backup-and-replication/archives/xo-config'
+      views:
+        | 'default'
+    }
+    'src/pages/admin/backup-and-replication/archives/pool-metadata.vue': {
+      routes:
+        | '/admin/backup-and-replication/archives/pool-metadata'
+      views:
+        | never
+    }
+    'src/pages/admin/backup-and-replication/archives/vms.vue': {
+      routes:
+        | '/admin/backup-and-replication/archives/vms'
+      views:
+        | never
+    }
+    'src/pages/admin/backup-and-replication/archives/xo-config.vue': {
+      routes:
+        | '/admin/backup-and-replication/archives/xo-config'
+      views:
+        | never
     }
     'src/pages/admin/backup-and-replication/backup-repositories.vue': {
       routes:
@@ -607,6 +709,26 @@ declare module 'vue-router/auto-routes' {
     'src/pages/admin/backup-and-replication/logs.vue': {
       routes:
         | '/admin/backup-and-replication/logs'
+      views:
+        | never
+    }
+    'src/pages/admin/backup-archive/[id].vue': {
+      routes:
+        | '/admin/backup-archive/[id]'
+        | '/admin/backup-archive/[id]/general'
+        | '/admin/backup-archive/[id]/vdis'
+      views:
+        | 'default'
+    }
+    'src/pages/admin/backup-archive/[id]/general.vue': {
+      routes:
+        | '/admin/backup-archive/[id]/general'
+      views:
+        | never
+    }
+    'src/pages/admin/backup-archive/[id]/vdis.vue': {
+      routes:
+        | '/admin/backup-archive/[id]/vdis'
       views:
         | never
     }
@@ -659,6 +781,12 @@ declare module 'vue-router/auto-routes' {
     'src/pages/admin/plugins.vue': {
       routes:
         | '/admin/plugins'
+      views:
+        | never
+    }
+    'src/pages/admin/settings/xoa.vue': {
+      routes:
+        | '/admin/settings/xoa'
       views:
         | never
     }
@@ -859,6 +987,7 @@ declare module 'vue-router/auto-routes' {
         | '/sr/[id]'
         | '/sr/[id]/general'
         | '/sr/[id]/hosts'
+        | '/sr/[id]/vdis'
       views:
         | 'default'
     }
@@ -871,6 +1000,12 @@ declare module 'vue-router/auto-routes' {
     'src/pages/sr/[id]/hosts.vue': {
       routes:
         | '/sr/[id]/hosts'
+      views:
+        | never
+    }
+    'src/pages/sr/[id]/vdis.vue': {
+      routes:
+        | '/sr/[id]/vdis'
       views:
         | never
     }
