@@ -70,8 +70,8 @@ import { verifyTotp } from '@vates/otp'
 const log = createLogger('xo:rest-api:user-controller')
 const aclMiddlewareGetUser =
   ({ restApi }) =>
-    (id: XoUser['id']) =>
-      restApi.xoApp.getUser(id, { obfuscate: true })
+  (id: XoUser['id']) =>
+    restApi.xoApp.getUser(id, { obfuscate: true })
 
 @Route('users')
 @Security('*')
@@ -651,6 +651,66 @@ export class UserController extends XoController<XoUser> {
     })
 
     return { token }
+  }
+
+  /**
+   * You can only delete your own authentication tokens, unless you are an administrator
+   *
+   * Deleting the token used by the current request signs it out.
+   *
+   * @example id "me"
+   * @example authenticationTokenId "N6Wp0SlQ3SI9s3aCXp4RkyN0pmEbFKnTqxFKGzWTY5k"
+   */
+  @Extension('x-mcp-exposure', 'confirm')
+  @Delete('{id}/authentication_tokens/{authenticationTokenId}')
+  @Security('*', ['acl'])
+  @SuccessResponse(noContentResp.status, noContentResp.description)
+  @Response(forbiddenOperationResp.status, forbiddenOperationResp.description)
+  @Response(notFoundResp.status, notFoundResp.description)
+  async deleteAuthenticationToken(@Path() id: string, @Path() authenticationTokenId: string): Promise<void> {
+    const me = this.restApi.getCurrentUser()
+    if (me.id !== id && me.permission !== 'admin') {
+      throw forbiddenOperation('delete authentication token', 'only an admin can delete the tokens of another user')
+    }
+
+    await this.#userService.deleteAuthenticationToken(
+      id as XoUser['id'],
+      authenticationTokenId as XoAuthenticationToken['id']
+    )
+  }
+
+  /**
+   * You can only update the description of your own authentication tokens
+   *
+   * Pass `null` as description to remove it
+   *
+   * @example id "me"
+   * @example authenticationTokenId "N6Wp0SlQ3SI9s3aCXp4RkyN0pmEbFKnTqxFKGzWTY5k"
+   * @example body {"description": "token for CLI usage"}
+   */
+  @Extension('x-mcp-exposure', 'confirm')
+  @Patch('{id}/authentication_tokens/{authenticationTokenId}')
+  @Middlewares(json())
+  @Security('*', ['acl'])
+  @SuccessResponse(noContentResp.status, noContentResp.description)
+  @Response(forbiddenOperationResp.status, forbiddenOperationResp.description)
+  @Response(notFoundResp.status, notFoundResp.description)
+  @Response(invalidParameters.status, invalidParameters.description)
+  async updateAuthenticationToken(
+    @Path() id: string,
+    @Path() authenticationTokenId: string,
+    @Body() body: { description: string | null }
+  ): Promise<void> {
+    const me = this.restApi.getCurrentUser()
+    if (me.id !== id) {
+      throw forbiddenOperation('update authentication token', 'you can only update your own tokens')
+    }
+
+    await this.#userService.updateAuthenticationToken(
+      id as XoUser['id'],
+      authenticationTokenId as XoAuthenticationToken['id'],
+      { description: body.description }
+    )
   }
 
   /**

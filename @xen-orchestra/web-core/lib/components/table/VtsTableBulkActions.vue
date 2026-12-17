@@ -36,6 +36,7 @@
               :left-icon="action.icon"
               right-icon="fa:angle-down"
               :disabled="action.disabled"
+              :restricted="action.restricted"
               :busy="action.busy"
               @click="open($event)"
             >
@@ -47,12 +48,13 @@
             :key="childIndex"
             :icon="child.icon"
             :disabled="child.disabled"
+            :restricted="child.restricted"
             :busy="child.busy"
             :accent="child.accent ?? 'neutral'"
             :on-click="child.onClick"
           >
             {{ child.label }}
-            <i v-if="child.hint" class="em-dash-prefix">{{ child.hint }}</i>
+            <i v-if="child.hint && !child.restricted" class="em-dash-prefix">{{ child.hint }}</i>
           </MenuItem>
         </VtsResponsiveMenu>
         <UiButton
@@ -63,6 +65,7 @@
           size="medium"
           :left-icon="action.icon"
           :disabled="action.disabled"
+          :restricted="action.restricted"
           :busy="action.busy"
           @click="action.onClick()"
         >
@@ -109,7 +112,9 @@ const maxCollapsedCount = computed(
   () => unpinnedActions.value.length + (unpinnedActions.value.length < actions.length ? 1 : 0)
 )
 
-const { collapsedCount, reset } = useCollapseOnOverflow(container, content, maxCollapsedCount)
+const { collapsedCount, reset } = useCollapseOnOverflow(container, content, maxCollapsedCount, {
+  followContentWidth: true,
+})
 
 const collapsedActions = computed(() => {
   if (uiStore.isSmall || collapsedCount.value > unpinnedActions.value.length) {
